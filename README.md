@@ -1,7 +1,6 @@
 <!--
 Title: Akash Priyadarshi - Self-taught Developer & Open-Source Builder
 Description: Official GitHub profile of Akash Priyadarshi. Self-taught developer and open-source builder from Patna, Bihar, India. Rust systems tooling, AI agents, Android internals.
-Keywords: Akash Priyadarshi, Rust, AI agents, Android internals, open source, systems programming
 -->
 
 <div align="center">
@@ -9,7 +8,7 @@ Keywords: Akash Priyadarshi, Rust, AI agents, Android internals, open source, sy
 # Akash Priyadarshi
 **Self-taught developer & open-source builder · Patna, Bihar, India**
 
-**Akash Priyadarshi, self-taught developer & open-source builder from Patna, Bihar, India. Rust systems tooling, AI agents, Android internals.** 31 repos shipped across Rust, Kotlin, Go, Zig, Python, and TypeScript; all shipped, none abandoned.
+**Akash Priyadarshi, self-taught developer & open-source builder from Patna, Bihar, India. Rust systems tooling, AI agents, Android internals.** I build and maintain open-source projects across Rust, Kotlin, Go, Zig, Python, and TypeScript.
 
 [![Profile Views](https://komarev.com/ghpvc/?username=AkashPriyadarshii&color=ff4500&style=flat-square&label=profile%20views)](https://github.com/AkashPriyadarshii)
 [![Followers](https://img.shields.io/github/followers/AkashPriyadarshii?style=social)](https://github.com/AkashPriyadarshii?tab=followers)
@@ -43,7 +42,7 @@ Keywords: Akash Priyadarshi, Rust, AI agents, Android internals, open source, sy
 
 ## Now
 
-Hardening the TypeSafe Jev ecosystem and pushing the portfolio up the rankings.
+Hardening the TypeSafe Jev ecosystem and documenting the engineering behind its Rust CLIs, MCP tooling, and data pipelines.
 
 ## Stats
 
