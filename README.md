@@ -95,8 +95,3 @@ Hardening the TypeSafe Jev ecosystem and pushing the portfolio up the rankings.
   <img alt="contribution snake" src="https://raw.githubusercontent.com/AkashPriyadarshii/AkashPriyadarshii/output/github-contribution-grid-snake-dark.svg" />
 </picture>
 
----
-
-*Built by Akash Priyadarshi for the TypeSafe AI System One ecosystem.*
-
-*Keywords: Akash Priyadarshi, Rust, AI agents, Android internals, open source, systems programming, TypeSafe AI, Jev, Kotlin, TDLib.*
