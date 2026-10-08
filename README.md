@@ -1,15 +1,15 @@
 <!--
-Title: Akash Priyadarshi - Solo Builder & AI-Augmented Engineer
-Description: Official GitHub profile of Akash Priyadarshi. Solo builder and systems engineer developing AI agents, Android internals, and developer tooling.
-Keywords: Akash Priyadarshi, AI agents, TypeSafe AI, Jev, Rust, Kotlin, Android, systems programming, solo builder
+Title: Akash Priyadarshi - Self-taught Developer & Open-Source Builder
+Description: Official GitHub profile of Akash Priyadarshi. Self-taught developer and open-source builder from Patna, Bihar, India. Rust systems tooling, AI agents, Android internals.
+Keywords: Akash Priyadarshi, Rust, AI agents, Android internals, open source, systems programming
 -->
 
 <div align="center">
 
 # Akash Priyadarshi
-**Solo builder · Patna, Bihar, India — Self-taught · AI-augmented engineer**
+**Self-taught developer & open-source builder · Patna, Bihar, India**
 
-**Self-taught developer and AI-augmented engineer.** Builds complete systems alone using AI as a force multiplier. 47 repos shipped across Rust, Kotlin, Go, Zig, Python, and TypeScript; all shipped, none abandoned.
+**Akash Priyadarshi, self-taught developer & open-source builder from Patna, Bihar, India. Rust systems tooling, AI agents, Android internals.** 31 repos shipped across Rust, Kotlin, Go, Zig, Python, and TypeScript; all shipped, none abandoned.
 
 [![Profile Views](https://komarev.com/ghpvc/?username=AkashPriyadarshii&color=ff4500&style=flat-square&label=profile%20views)](https://github.com/AkashPriyadarshii)
 [![Followers](https://img.shields.io/github/followers/AkashPriyadarshii?style=social)](https://github.com/AkashPriyadarshii?tab=followers)
@@ -33,6 +33,13 @@ Keywords: Akash Priyadarshi, AI agents, TypeSafe AI, Jev, Rust, Kotlin, Android,
 | [**jev-git**](https://github.com/AkashPriyadarshii/jev-git) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/jev-git?style=social)](https://github.com/AkashPriyadarshii/jev-git) | Rust | Sub-second pre-commit and pre-push safety gate |
 | [**tdlib-android**](https://github.com/AkashPriyadarshii/tdlib-android) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/tdlib-android?style=social)](https://github.com/AkashPriyadarshii/tdlib-android) | Kotlin / C++ | Precompiled TDLib for all 4 Android ABIs |
 | [**kharcha**](https://github.com/AkashPriyadarshii/kharcha) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/kharcha?style=social)](https://github.com/AkashPriyadarshii/kharcha) | Kotlin / Rust | UPI expense tracker with on-device Rust core |
+
+## Featured writing
+
+* [Building jev-curate: Fast Synthetic Dataset Sifter in Rust](https://akashpriyadarshi.is-a.dev/blog/building-jev-curate/)
+* [Building jev-seo: Zero-Cost SEO and GEO Search Radar in Rust](https://akashpriyadarshi.is-a.dev/blog/building-jev-seo/)
+* [Building jev-superpowers: Systematic Agentic Engineering with Jev](https://akashpriyadarshi.is-a.dev/blog/building-jev-superpowers/)
+* [More essays](https://akashpriyadarshi.is-a.dev/blog/)
 
 ## Now
 
@@ -72,7 +79,7 @@ Hardening the TypeSafe Jev ecosystem and pushing the portfolio up the rankings.
 
 ### Author
 * **Akash Priyadarshi** (Patna, Bihar, India)
-* [GitHub](https://github.com/AkashPriyadarshii) &bull; [Portfolio](https://akashpriyadarshi.is-a.dev) &bull; [LinkedIn](https://linkedin.com/in/akashpriyadarshii) &bull; [Resume](https://akashpriyadarshii.github.io/Resume/)
+* [GitHub](https://github.com/AkashPriyadarshii) &bull; [Portfolio](https://akashpriyadarshi.is-a.dev) &bull; [LinkedIn](https://linkedin.com/in/akash-priyadarshi-1aa51b37a) &bull; [Resume](https://akashpriyadarshii.github.io/Resume/)
 
 ### Social
 * [X / Twitter](https://x.com/Akash__ydv001) &bull; [Threads](https://www.threads.net/@akash.priyadarshii) &bull; [Instagram](https://www.instagram.com/akash.priyadarshii/) &bull; [Reddit](https://reddit.com/user/akashpriyadarshi)
@@ -92,4 +99,4 @@ Hardening the TypeSafe Jev ecosystem and pushing the portfolio up the rankings.
 
 *Built by Akash Priyadarshi for the TypeSafe AI System One ecosystem.*
 
-*Keywords: Akash Priyadarshi, Akash,Akashpriyadarshi,aakash,patna,TypeSafe AI, Jev, systems programming, solo builder, AI-augmented engineering,Software Engineer,Akash AI Engineer,Full Stack Engineer, DuckDuckGo, Parquet, Coroutines, Maven Central, UPI, TDLib.*
+*Keywords: Akash Priyadarshi, Rust, AI agents, Android internals, open source, systems programming, TypeSafe AI, Jev, Kotlin, TDLib.*
