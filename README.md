@@ -35,14 +35,6 @@ Building Rust systems tooling, MCP servers for AI coding agents, and Android int
 
 Hardening the TypeSafe Jev ecosystem and documenting the engineering behind its Rust CLIs, MCP tooling, and data pipelines.
 
-## Stats
-
-<div align="center">
-
-<img alt="Akash Priyadarshi GitHub contribution and language statistics" src="https://raw.githubusercontent.com/AkashPriyadarshii/AkashPriyadarshii/main/stats.svg" />
-
-</div>
-
 ## Stack
 
 | Area | Tech |
