@@ -84,7 +84,7 @@ def fetch_calendar() -> dict:
     return data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
 
 
-def compute_metrics(weeks: list[dict]) -> tuple[int, int, int]:
+def compute_metrics(weeks: list[dict]) -> tuple[int, int, int, int, str]:
     days = sorted(
         (d for w in weeks for d in w["contributionDays"]),
         key=lambda d: d["date"],
@@ -92,8 +92,14 @@ def compute_metrics(weeks: list[dict]) -> tuple[int, int, int]:
     active_days = sum(1 for d in days if d["contributionCount"] > 0)
     longest = 0
     run = 0
+    peak_count = 0
+    peak_date = ""
     for d in days:
-        if d["contributionCount"] > 0:
+        c = d["contributionCount"]
+        if c > peak_count:
+            peak_count = c
+            peak_date = dt.date.fromisoformat(d["date"]).strftime("%b %-d")
+        if c > 0:
             run += 1
             if run > longest:
                 longest = run
@@ -108,14 +114,14 @@ def compute_metrics(weeks: list[dict]) -> tuple[int, int, int]:
             continue
         else:
             break
-    return active_days, current, longest
+    return active_days, current, longest, peak_count, peak_date
 
 
 def render_svg(calendar: dict, theme_name: str) -> str:
     theme = THEMES[theme_name]
     weeks = calendar["weeks"][-53:]
     total = calendar["totalContributions"]
-    active_days, current_streak, longest_streak = compute_metrics(weeks)
+    active_days, current_streak, longest_streak, peak_count, peak_date = compute_metrics(weeks)
 
     cell = 11
     gap = 3
@@ -166,7 +172,7 @@ def render_svg(calendar: dict, theme_name: str) -> str:
 
     # Footer summary + legend
     footer_y = top_pad + 7 * pitch + 16
-    summary = f"{total:,} contributions · {active_days} active days · {current_streak}d streak (best: {longest_streak}d)"
+    summary = f"{total:,} contributions · {active_days} active days · {current_streak}d streak (best: {longest_streak}d) · Peak: {peak_count} ({peak_date})"
     parts.append(
         f'<text x="{left_pad}" y="{footer_y}" font-size="11" fill="{theme["text"]}">{summary}</text>'
     )
