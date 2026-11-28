@@ -1,23 +1,14 @@
-<!--
-Title: Akash Priyadarshi - Self-taught Developer & Open-Source Builder
-Description: Official GitHub profile of Akash Priyadarshi. Self-taught developer and open-source builder from Patna, Bihar, India. Rust systems tooling, AI agents, Android internals.
--->
-
 <div align="center">
 
 # Akash Priyadarshi
 **Self-taught developer & open-source builder · Patna, Bihar, India**
 
-**Akash Priyadarshi, self-taught developer & open-source builder from Patna, Bihar, India. Rust systems tooling, AI agents, Android internals.** I build and maintain open-source projects across Rust, Kotlin, Go, Zig, Python, and TypeScript.
+Building Rust systems tooling, MCP servers for AI coding agents, and Android internals—maintaining the TypeSafe Jev ecosystem and open-source tools across Kotlin, Go, Zig, Python, and TypeScript.
 
 [![Profile Views](https://komarev.com/ghpvc/?username=AkashPriyadarshii&color=ff4500&style=flat-square&label=profile%20views)](https://github.com/AkashPriyadarshii)
 [![Followers](https://img.shields.io/github/followers/AkashPriyadarshii?style=social)](https://github.com/AkashPriyadarshii?tab=followers)
 
 </div>
-
-<p align="center">
-  <a href="#support">Support my work</a>
-</p>
 
 ---
 
@@ -33,7 +24,7 @@ Description: Official GitHub profile of Akash Priyadarshi. Self-taught developer
 | [**tdlib-android**](https://github.com/AkashPriyadarshii/tdlib-android) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/tdlib-android?style=social)](https://github.com/AkashPriyadarshii/tdlib-android) | Kotlin / C++ | Precompiled TDLib for all 4 Android ABIs |
 | [**kharcha**](https://github.com/AkashPriyadarshii/kharcha) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/kharcha?style=social)](https://github.com/AkashPriyadarshii/kharcha) | Kotlin / Rust | UPI expense tracker with on-device Rust core |
 
-## Featured writing
+## Featured Writing
 
 * [Building jev-curate: Fast Synthetic Dataset Sifter in Rust](https://akashpriyadarshi.is-a.dev/blog/building-jev-curate/)
 * [Building jev-seo: Zero-Cost SEO and GEO Search Radar in Rust](https://akashpriyadarshi.is-a.dev/blog/building-jev-seo/)
@@ -48,9 +39,7 @@ Hardening the TypeSafe Jev ecosystem and documenting the engineering behind its 
 
 <div align="center">
 
-<img alt="Live stats" src="https://raw.githubusercontent.com/AkashPriyadarshii/AkashPriyadarshii/main/stats.svg" />
-
-<img alt="Streak stats" src="https://streak-stats.vercel.app?user=AkashPriyadarshii&hide_border=true&background_radius=8&locale=en&bg_color=00000000&stroke=ff450022&ring=ff4500&fire=ff4500&currStreakNum=ffb59e&currStreakLabel=73738a&sideNums=8b8b9e&sideLabels=73738a&dates=8888aa" />
+<img alt="Akash Priyadarshi GitHub contribution and language statistics" src="https://raw.githubusercontent.com/AkashPriyadarshii/AkashPriyadarshii/main/stats.svg" />
 
 </div>
 
@@ -65,16 +54,7 @@ Hardening the TypeSafe Jev ecosystem and documenting the engineering behind its 
 | **Data** | PostgreSQL · Supabase · SQLite (Drift) |
 | **AI-augmented** | Claude Code · MCP · prompt engineering · agent workflows |
 
-## Ecosystem, Author & Social
-
-### Ecosystem
-* [`jev-seo`](https://github.com/AkashPriyadarshii/jev-seo)
-* [`jev-superpowers`](https://github.com/AkashPriyadarshii/jev-superpowers)
-* [`jev-curate`](https://github.com/AkashPriyadarshii/jev-curate)
-* [`jev-git`](https://github.com/AkashPriyadarshii/jev-git)
-* [`jev-scout`](https://github.com/AkashPriyadarshii/jev-scout)
-* [`tdlib-android`](https://github.com/AkashPriyadarshii/tdlib-android)
-* [`kharcha`](https://github.com/AkashPriyadarshii/kharcha)
+## Author & Social
 
 ### Author
 * **Akash Priyadarshi** (Patna, Bihar, India)

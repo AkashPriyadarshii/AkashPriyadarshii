@@ -1,5 +1,7 @@
 name: Generate Stats SVG
 on:
+  schedule:
+    - cron: '0 0 * * *'
   workflow_dispatch:
   push:
     paths: ['gen_stats.py']
