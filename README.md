@@ -66,11 +66,3 @@ Hardening the TypeSafe Jev ecosystem and documenting the engineering behind its 
 ### Support
 *Fuel the next build:* [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/AkashPriyadarshi)
 
----
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AkashPriyadarshii/AkashPriyadarshii/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AkashPriyadarshii/AkashPriyadarshii/output/github-contribution-grid-snake.svg" />
-  <img alt="contribution snake" src="https://raw.githubusercontent.com/AkashPriyadarshii/AkashPriyadarshii/output/github-contribution-grid-snake-dark.svg" />
-</picture>
-
