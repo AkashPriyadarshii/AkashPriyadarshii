@@ -15,7 +15,6 @@
 <text x="0" y="43" font-size="10" fill="#8b949e">Mon</text>
 <text x="0" y="71" font-size="10" fill="#8b949e">Wed</text>
 <text x="0" y="99" font-size="10" fill="#8b949e">Fri</text>
-<rect x="30" y="34" width="11" height="11" rx="2" fill="#161b22" stroke="#f0f6fc" stroke-width="1" stroke-opacity="0.08"><title>0 contributions on 2025-12-01</title></rect>
 <rect x="30" y="48" width="11" height="11" rx="2" fill="#161b22" stroke="#f0f6fc" stroke-width="1" stroke-opacity="0.08"><title>0 contributions on 2025-12-02</title></rect>
 <rect x="30" y="62" width="11" height="11" rx="2" fill="#161b22" stroke="#f0f6fc" stroke-width="1" stroke-opacity="0.08"><title>0 contributions on 2025-12-03</title></rect>
 <rect x="30" y="76" width="11" height="11" rx="2" fill="#161b22" stroke="#f0f6fc" stroke-width="1" stroke-opacity="0.08"><title>0 contributions on 2025-12-04</title></rect>
@@ -380,8 +379,9 @@
 <rect x="744" y="104" width="11" height="11" rx="2" fill="#262c36" stroke="#f0f6fc" stroke-width="1" stroke-opacity="0.08"><title>40 contributions on 2026-11-28</title></rect>
 <rect x="758" y="20" width="11" height="11" rx="2" fill="#262c36" stroke="#f0f6fc" stroke-width="1" stroke-opacity="0.08"><title>2 contributions on 2026-11-29</title></rect>
 <rect x="758" y="34" width="11" height="11" rx="2" fill="#262c36" stroke="#f0f6fc" stroke-width="1" stroke-opacity="0.08"><title>1 contributions on 2026-11-30</title></rect>
-<rect x="758" y="48" width="11" height="11" rx="2" fill="#262c36" stroke="#f0f6fc" stroke-width="1" stroke-opacity="0.08"><title>6 contributions on 2026-12-01</title></rect>
-<text x="30" y="134" font-size="11" fill="#8b949e">3,354 contributions · 130 active days · 10d streak (best: 58d) · Peak: 286 (Sep 25)</text>
+<rect x="758" y="48" width="11" height="11" rx="2" fill="#262c36" stroke="#f0f6fc" stroke-width="1" stroke-opacity="0.08"><title>9 contributions on 2026-12-01</title></rect>
+<rect x="758" y="62" width="11" height="11" rx="2" fill="#262c36" stroke="#f0f6fc" stroke-width="1" stroke-opacity="0.08"><title>6 contributions on 2026-12-02</title></rect>
+<text x="30" y="134" font-size="11" fill="#8b949e">3,363 contributions · 131 active days · 11d streak (best: 58d) · Peak: 286 (Sep 25)</text>
 <text x="640" y="134" font-size="10" fill="#8b949e">Less</text>
 <rect x="668" y="125" width="10" height="10" rx="2" fill="#161b22" stroke="#f0f6fc" stroke-width="1" stroke-opacity="0.08"/>
 <rect x="682" y="125" width="10" height="10" rx="2" fill="#262c36" stroke="#f0f6fc" stroke-width="1" stroke-opacity="0.08"/>
