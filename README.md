@@ -22,7 +22,7 @@ Building Rust systems tooling, MCP servers for AI coding agents, and Android int
 | [**fast-croniter**](https://github.com/AkashPriyadarshii/fast-croniter) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/fast-croniter?style=social)](https://github.com/AkashPriyadarshii/fast-croniter) | Python / Rust | Drop-in Rust replacement for Python's `croniter` (PyO3 `abi3` wheels) |
 | [**ziggygrep**](https://github.com/AkashPriyadarshii/ziggygrep) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/ziggygrep?style=social)](https://github.com/AkashPriyadarshii/ziggygrep) | Zig | Fast literal `grep` replacement in pure Zig |
 | [**tdlib-android**](https://github.com/AkashPriyadarshii/tdlib-android) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/tdlib-android?style=social)](https://github.com/AkashPriyadarshii/tdlib-android) | Kotlin / C++ | Precompiled TDLib for all 4 Android ABIs |
-| [**kharcha**](https://github.com/AkashPriyadarshii/kharcha) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/kharcha?style=social)](https://github.com/AkashPriyadarshii/kharcha) | Kotlin / Rust | UPI expense tracker with on-device Rust core |
+| [**kharcha**](https://github.com/AkashPriyadarshii/kharcha) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/kharcha?style=social)](https://github.com/AkashPriyadarshii/kharcha) | Expo / Kotlin / Rust | Offline-first UPI & SMS expense tracker (`v1.0.0`) with SQLite ledger & on-device UniFFI Rust core |
 
 ## Featured Writing
 
