@@ -31,6 +31,10 @@ Building Rust systems tooling, MCP servers for AI coding agents, and Android int
 * [Building jev-superpowers: Systematic Agentic Engineering with Jev](https://akashpriyadarshi.is-a.dev/blog/building-jev-superpowers/)
 * [More essays](https://akashpriyadarshi.is-a.dev/blog/)
 
+## Recognition
+
+* Featured in [VC Unfiltered: Founder Spotlight, Vol. 21](https://www.linkedin.com/pulse/vc-unfiltered-founder-spotlight-vol-21-1752vc-dj6le) by 1752vc for jev-curate (Builder & Dev Tools, Dec 10 2026).
+
 ## Now
 
 Hardening the TypeSafe Jev ecosystem and documenting the engineering behind its Rust CLIs, MCP tooling, and data pipelines.
