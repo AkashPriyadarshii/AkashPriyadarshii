@@ -22,7 +22,8 @@ Building Rust systems tooling, MCP servers for AI coding agents, and Android int
 | [**fast-croniter**](https://github.com/AkashPriyadarshii/fast-croniter) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/fast-croniter?style=social)](https://github.com/AkashPriyadarshii/fast-croniter) | Python / Rust | Drop-in Rust replacement for Python's `croniter` (PyO3 `abi3` wheels) |
 | [**ziggygrep**](https://github.com/AkashPriyadarshii/ziggygrep) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/ziggygrep?style=social)](https://github.com/AkashPriyadarshii/ziggygrep) | Zig | Fast literal `grep` replacement in pure Zig |
 | [**tdlib-android**](https://github.com/AkashPriyadarshii/tdlib-android) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/tdlib-android?style=social)](https://github.com/AkashPriyadarshii/tdlib-android) | Kotlin / C++ | Precompiled TDLib for all 4 Android ABIs |
-| [**kharcha**](https://github.com/AkashPriyadarshii/kharcha) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/kharcha?style=social)](https://github.com/AkashPriyadarshii/kharcha) | Expo / Kotlin / Rust | Offline-first UPI & SMS expense tracker (`v1.0.0`) with SQLite ledger & on-device UniFFI Rust core |
+| [**kharcha**](https://github.com/AkashPriyadarshii/kharcha) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/kharcha?style=social)](https://github.com/AkashPriyadarshii/kharcha) | Expo / Kotlin / Rust | Offline-first UPI & SMS expense tracker (`v1.0.7`) with SQLite ledger & on-device UniFFI Rust core |
+| [**App Rescue**](https://app-rescue-agg.pages.dev) | — | Astro / TS / Workers | 48-hour debugging & security audit for Lovable, Bolt, Cursor, and Replit apps + free browser-local repo checker |
 
 ## Featured Writing
 
@@ -57,7 +58,7 @@ Hardening the TypeSafe Jev ecosystem and documenting the engineering behind its 
 * [GitHub](https://github.com/AkashPriyadarshii) &bull; [Portfolio](https://akashpriyadarshi.is-a.dev) &bull; [LinkedIn](https://linkedin.com/in/akash-priyadarshi-1aa51b37a) &bull; [Resume](https://akashpriyadarshii.github.io/Resume/)
 
 ### Social
-* [X / Twitter](https://x.com/Akash__ydv001) &bull; [Threads](https://www.threads.net/@akash.priyadarshii) &bull; [Instagram](https://www.instagram.com/akash.priyadarshii/) &bull; [Reddit](https://reddit.com/user/akashpriyadarshi)
+* [X / Twitter](https://x.com/AkashPdarshii) &bull; [Threads](https://www.threads.net/@akash.priyadarshii) &bull; [Instagram](https://www.instagram.com/akash.priyadarshii/) &bull; [Reddit](https://reddit.com/user/akashpriyadarshi)
 
 ### Support
 *Fuel the next build:* [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/AkashPriyadarshi)
