@@ -23,6 +23,7 @@ Building Rust systems tooling, MCP servers for AI coding agents, and Android int
 | [**ziggygrep**](https://github.com/AkashPriyadarshii/ziggygrep) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/ziggygrep?style=social)](https://github.com/AkashPriyadarshii/ziggygrep) | Zig | Fast literal `grep` replacement in pure Zig |
 | [**tdlib-android**](https://github.com/AkashPriyadarshii/tdlib-android) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/tdlib-android?style=social)](https://github.com/AkashPriyadarshii/tdlib-android) | Kotlin / C++ | Precompiled TDLib for all 4 Android ABIs |
 | [**kharcha**](https://github.com/AkashPriyadarshii/kharcha) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/kharcha?style=social)](https://github.com/AkashPriyadarshii/kharcha) | Expo / Kotlin / Rust | Offline-first UPI & SMS expense tracker (`v1.0.7`) with SQLite ledger & on-device UniFFI Rust core |
+| [**awesome-blood**](https://github.com/AkashPriyadarshii/awesome-blood) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/awesome-blood?style=social)](https://github.com/AkashPriyadarshii/awesome-blood) | Node / HTML | Compile-tested compatibility matrix for Blood projects, with badges and open JSON data |
 | [**App Rescue**](https://app-rescue-agg.pages.dev) | — | Astro / TS / Workers | 48-hour debugging & security audit for Lovable, Bolt, Cursor, and Replit apps + free browser-local repo checker |
 
 ## Featured Writing
