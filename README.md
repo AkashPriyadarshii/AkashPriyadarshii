@@ -15,6 +15,7 @@ Building Rust systems tooling, MCP servers for AI coding agents, and Android int
 ## Open Source
 
 * [**modelcontextprotocol/rust-sdk#1793**](https://github.com/modelcontextprotocol/rust-sdk/pull/1793) (merged Dec 2026) — Fixed the Streamable HTTP session-restore race (Refs #1791) across `GET`, `POST`, and `DELETE` with a deterministic `Notify` regression test and zero public API changes.
+* [**atuinsh/atuin#5084**](https://github.com/atuinsh/atuin/pull/5084) (merged Dec 2026) — Generated RFC 9562 UUIDv7 `ATUIN_SESSION` natively in Bash 5.1+ (`+15/-1`, Refs #4905) using `EPOCHREALTIME` and `SRANDOM` to avoid spawning `atuin uuid` on shell startup.
 
 ## Projects & Shipped Products
 
