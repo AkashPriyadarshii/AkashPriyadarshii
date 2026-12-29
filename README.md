@@ -12,6 +12,10 @@ Building Rust systems tooling, MCP servers for AI coding agents, and Android int
 
 ---
 
+## Open Source
+
+* [**modelcontextprotocol/rust-sdk#1793**](https://github.com/modelcontextprotocol/rust-sdk/pull/1793) (merged Dec 2026) — Fixed the Streamable HTTP session-restore race (Refs #1791) across `GET`, `POST`, and `DELETE` with a deterministic `Notify` regression test and zero public API changes.
+
 ## Projects & Shipped Products
 
 | Project | Stars | Tech | What it is |
@@ -50,13 +54,13 @@ Hardening the TypeSafe Jev ecosystem and documenting the engineering behind its 
 | **Android** | Kotlin · Jetpack Compose · Flutter · TDLib |
 | **Web** | Next.js · React · Tailwind · PWA |
 | **Data** | PostgreSQL · Supabase · SQLite (Drift) |
-| **AI-augmented** | Claude Code · MCP · prompt engineering · agent workflows |
+| **AI Tooling** | Claude Code · MCP · prompt engineering · agent workflows |
 
 ## Author & Social
 
 ### Author
 * **Akash Priyadarshi** (Patna, Bihar, India)
-* [GitHub](https://github.com/AkashPriyadarshii) &bull; [Portfolio](https://akashpriyadarshi.is-a.dev) &bull; [LinkedIn](https://linkedin.com/in/akash-priyadarshi-1aa51b37a) &bull; [Resume](https://akashpriyadarshii.github.io/Resume/)
+* [GitHub](https://github.com/AkashPriyadarshii) &bull; [Portfolio](https://akashpriyadarshi.is-a.dev) &bull; [LinkedIn](https://www.linkedin.com/in/akashpriyadarshii) &bull; [Resume](https://akashpriyadarshii.github.io/Resume/)
 
 ### Social
 * [X / Twitter](https://x.com/AkashPdarshii) &bull; [Threads](https://www.threads.net/@akash.priyadarshii) &bull; [Instagram](https://www.instagram.com/akash.priyadarshii/)
