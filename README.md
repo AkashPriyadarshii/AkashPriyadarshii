@@ -60,7 +60,7 @@ Hardening the TypeSafe Jev ecosystem and documenting the engineering behind its 
 
 ### Author
 * **Akash Priyadarshi** (Patna, Bihar, India)
-* [GitHub](https://github.com/AkashPriyadarshii) &bull; [Portfolio](https://akashpriyadarshi.is-a.dev) &bull; [LinkedIn](https://www.linkedin.com/in/akashpriyadarshii) &bull; [Resume](https://akashpriyadarshii.github.io/Resume/)
+* [GitHub](https://github.com/AkashPriyadarshii) &bull; [Portfolio](https://akashpriyadarshi.is-a.dev) &bull; [LinkedIn](https://www.linkedin.com/in/akashpriyadarshii) &bull; [Resume](https://akashpriyadarshi.is-a.dev/resume/)
 
 ### Social
 * [X / Twitter](https://x.com/AkashPdarshii) &bull; [Threads](https://www.threads.net/@akash.priyadarshii) &bull; [Instagram](https://www.instagram.com/akash.priyadarshii/)
