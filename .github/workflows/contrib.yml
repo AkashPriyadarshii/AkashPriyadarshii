@@ -29,7 +29,6 @@ jobs:
         run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Generate SVGs
         env:
-          CONTRIB_TOKEN: ${{ secrets.CONTRIB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/gen_contrib.py
       - name: Upload SVGs

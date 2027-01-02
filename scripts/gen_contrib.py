@@ -10,7 +10,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 USERNAME = os.environ.get("GITHUB_REPOSITORY_OWNER", "AkashPriyadarshii")
-TOKEN = os.environ.get("CONTRIB_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 LEVEL_MAP = {
     "NONE": 0,
@@ -209,7 +209,7 @@ def validate_svg(svg: str, expected_days: int) -> None:
 
 def main() -> None:
     if not TOKEN:
-        raise SystemExit("GITHUB_TOKEN or CONTRIB_TOKEN is required")
+        raise SystemExit("GITHUB_TOKEN is required")
     cal = fetch_calendar()
     expected_days = sum(len(w["contributionDays"]) for w in cal["weeks"])
     if expected_days == 0:
