@@ -14,8 +14,14 @@ Building Rust systems tooling, MCP servers for AI coding agents, and Android int
 
 ## Open Source
 
-* [**modelcontextprotocol/rust-sdk#1793**](https://github.com/modelcontextprotocol/rust-sdk/pull/1793) (merged Dec 2026) — Fixed the Streamable HTTP session-restore race (Refs #1791) across `GET`, `POST`, and `DELETE` with a deterministic `Notify` regression test and zero public API changes.
-* [**atuinsh/atuin#5084**](https://github.com/atuinsh/atuin/pull/5084) (merged Dec 2026) — Generated RFC 9562 UUIDv7 `ATUIN_SESSION` natively in Bash 5.1+ (`+15/-1`, Refs #4905) using `EPOCHREALTIME` and `SRANDOM` to avoid spawning `atuin uuid` on shell startup.
+<!-- AUTO:OPEN-SOURCE:START -->
+* [**atuinsh/atuin#5084**](https://github.com/atuinsh/atuin/pull/5084) (merged Dec 2026) — perf(bash): generate UUIDv7 ATUIN_SESSION in-shell on Bash 5.1+
+* [**modelcontextprotocol/rust-sdk#1793**](https://github.com/modelcontextprotocol/rust-sdk/pull/1793) (merged Dec 2026) — fix(transport): wait for in-flight session restore before serving
+* [**aoprisan/ccsync#15**](https://github.com/aoprisan/ccsync/pull/15) (merged Dec 2026) — docs: add Blood compatibility badge
+* [**PranshuBasak/BloodTray#1**](https://github.com/PranshuBasak/BloodTray/pull/1) (merged Dec 2026) — docs: add Blood compatibility badge
+* [**neiii/awesome-blood#90**](https://github.com/neiii/awesome-blood/pull/90) (merged Dec 2026) — Add Awesome Blood Verified to Resources
+* [**satyakwok/runut#20**](https://github.com/satyakwok/runut/pull/20) (merged Dec 2026) — docs: add Blood compatibility badge
+<!-- AUTO:OPEN-SOURCE:END -->
 
 ## Projects & Shipped Products
 
@@ -27,15 +33,19 @@ Building Rust systems tooling, MCP servers for AI coding agents, and Android int
 | [**fast-croniter**](https://github.com/AkashPriyadarshii/fast-croniter) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/fast-croniter?style=social)](https://github.com/AkashPriyadarshii/fast-croniter) | Python / Rust | Drop-in Rust replacement for Python's `croniter` (PyO3 `abi3` wheels) |
 | [**ziggygrep**](https://github.com/AkashPriyadarshii/ziggygrep) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/ziggygrep?style=social)](https://github.com/AkashPriyadarshii/ziggygrep) | Zig | Fast literal `grep` replacement in pure Zig |
 | [**tdlib-android**](https://github.com/AkashPriyadarshii/tdlib-android) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/tdlib-android?style=social)](https://github.com/AkashPriyadarshii/tdlib-android) | Kotlin / C++ | Precompiled TDLib for all 4 Android ABIs |
-| [**kharcha**](https://github.com/AkashPriyadarshii/kharcha) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/kharcha?style=social)](https://github.com/AkashPriyadarshii/kharcha) | Kotlin / Rust | Offline-first UPI & SMS expense tracker (`v1.0.11`) with SQLite ledger & on-device UniFFI Rust core |
+| [**kharcha**](https://github.com/AkashPriyadarshii/kharcha) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/kharcha?style=social)](https://github.com/AkashPriyadarshii/kharcha) | Kotlin / Rust | Offline-first UPI & SMS expense tracker (`<!-- AUTO:KHARCHA_VERSION:START -->v1.0.11<!-- AUTO:KHARCHA_VERSION:END -->`) with SQLite ledger & on-device UniFFI Rust core |
 | [**awesome-blood**](https://github.com/AkashPriyadarshii/awesome-blood) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/awesome-blood?style=social)](https://github.com/AkashPriyadarshii/awesome-blood) | JavaScript / HTML | Compile-tested compatibility matrix for Blood projects ([Awesome Blood Verified](https://awesome-blood.pages.dev/)), with badges and open JSON data |
 | [**App Rescue**](https://app-rescue-agg.pages.dev) | — | Astro / TS / Workers | 48-hour debugging & security audit for Lovable, Bolt, Cursor, and Replit apps + free browser-local repo checker |
 
 ## Featured Writing
 
+<!-- AUTO:WRITING:START -->
+* [Welcome, and what to read first](https://akashpriyadarshi.is-a.dev/blog/welcome/)
 * [Building jev-curate: Fast Synthetic Dataset Sifter in Rust](https://akashpriyadarshi.is-a.dev/blog/building-jev-curate/)
+* [Building jev-git: Sub-Second Git Reflex Gate in Rust](https://akashpriyadarshi.is-a.dev/blog/building-jev-git/)
+* [Building jev-scout: Zero-Hallucination Crate and Repo Scout](https://akashpriyadarshi.is-a.dev/blog/building-jev-scout/)
 * [Building jev-seo: Zero-Cost SEO and GEO Search Radar in Rust](https://akashpriyadarshi.is-a.dev/blog/building-jev-seo/)
-* [Building jev-superpowers: Systematic Agentic Engineering with Jev](https://akashpriyadarshi.is-a.dev/blog/building-jev-superpowers/)
+<!-- AUTO:WRITING:END -->
 * [More essays](https://akashpriyadarshi.is-a.dev/blog/)
 
 ## Recognition
