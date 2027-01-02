@@ -7,6 +7,7 @@ import datetime as dt
 import json
 import os
 import urllib.request
+import xml.etree.ElementTree as ET
 
 USERNAME = os.environ.get("GITHUB_REPOSITORY_OWNER", "AkashPriyadarshii")
 TOKEN = os.environ.get("CONTRIB_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
@@ -98,7 +99,8 @@ def compute_metrics(weeks: list[dict]) -> tuple[int, int, int, int, str]:
         c = d["contributionCount"]
         if c > peak_count:
             peak_count = c
-            peak_date = dt.date.fromisoformat(d["date"]).strftime("%b %-d")
+            peak_day = dt.date.fromisoformat(d["date"])
+            peak_date = f"{peak_day:%b} {peak_day.day}"
         if c > 0:
             run += 1
             if run > longest:
@@ -119,8 +121,10 @@ def compute_metrics(weeks: list[dict]) -> tuple[int, int, int, int, str]:
 
 def render_svg(calendar: dict, theme_name: str) -> str:
     theme = THEMES[theme_name]
-    weeks = calendar["weeks"][-53:]
-    total = calendar["totalContributions"]
+    weeks = calendar["weeks"]
+    total = sum(
+        d["contributionCount"] for w in weeks for d in w["contributionDays"]
+    )
     active_days, current_streak, longest_streak, peak_count, peak_date = compute_metrics(weeks)
 
     cell = 11
@@ -194,14 +198,31 @@ def render_svg(calendar: dict, theme_name: str) -> str:
     return "\n".join(parts) + "\n"
 
 
+def validate_svg(svg: str, expected_days: int) -> None:
+    root = ET.fromstring(svg)
+    if root.tag != "{http://www.w3.org/2000/svg}svg":
+        raise ValueError(f"unexpected SVG root element: {root.tag}")
+    day_cells = sum(1 for _ in root.iter("{http://www.w3.org/2000/svg}title"))
+    if day_cells != expected_days:
+        raise ValueError(f"SVG rendered {day_cells} day cells, expected {expected_days}")
+
+
 def main() -> None:
     if not TOKEN:
         raise SystemExit("GITHUB_TOKEN or CONTRIB_TOKEN is required")
     cal = fetch_calendar()
-    os.makedirs("assets", exist_ok=True)
+    expected_days = sum(len(w["contributionDays"]) for w in cal["weeks"])
+    if expected_days == 0:
+        raise SystemExit("contribution calendar is empty")
+    rendered = {}
     for theme in ("light", "dark"):
-        with open(f"assets/contrib-{theme}.svg", "w", encoding="utf-8") as f:
-            f.write(render_svg(cal, theme))
+        svg = render_svg(cal, theme)
+        validate_svg(svg, expected_days)
+        rendered[theme] = svg
+    os.makedirs("assets", exist_ok=True)
+    for theme, svg in rendered.items():
+        with open(f"assets/contrib-{theme}.svg", "w", encoding="utf-8", newline="\n") as f:
+            f.write(svg)
 
 
 if __name__ == "__main__":
