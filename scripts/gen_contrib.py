@@ -3,9 +3,11 @@
 
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import json
 import os
+import re
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -55,16 +57,30 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
 """
 
 
-def fetch_calendar() -> dict:
+def calendar_range(year: int, now: dt.datetime | None = None) -> tuple[str, str]:
+    now = now or dt.datetime.now(dt.timezone.utc)
+    start = dt.datetime(year, 1, 1, tzinfo=dt.timezone.utc)
+    if year == now.year:
+        end = now
+    else:
+        end = dt.datetime(year, 12, 31, 23, 59, 59, tzinfo=dt.timezone.utc)
+    return (
+        start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        end.strftime("%Y-%m-%dT%H:%M:%SZ"),
+    )
+
+
+def fetch_calendar(year: int | None = None) -> dict:
     now = dt.datetime.now(dt.timezone.utc)
-    start = now - dt.timedelta(days=365)
+    year = year or now.year
+    start_iso, end_iso = calendar_range(year, now)
     payload = json.dumps(
         {
             "query": QUERY,
             "variables": {
                 "login": USERNAME,
-                "from": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "to": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "from": start_iso,
+                "to": end_iso,
             },
         }
     ).encode("utf-8")
@@ -207,6 +223,126 @@ def validate_svg(svg: str, expected_days: int) -> None:
         raise ValueError(f"SVG rendered {day_cells} day cells, expected {expected_days}")
 
 
+DAY_TITLE_RE = re.compile(r"^(\d+) contributions on (\d{4}-\d{2}-\d{2})$")
+SVG_NS = "{http://www.w3.org/2000/svg}"
+
+
+def svg_year(svg: str) -> int | None:
+    years = [
+        int(match.group(2)[:4])
+        for match in (
+            DAY_TITLE_RE.match((title.text or "").strip())
+            for title in ET.fromstring(svg).iter(f"{SVG_NS}title")
+        )
+        if match
+    ]
+    return max(years) if years else None
+
+
+def archive_stale_assets(
+    assets_dir: str = "assets", current_year: int | None = None
+) -> list[str]:
+    current_year = current_year or dt.datetime.now(dt.timezone.utc).year
+    archive_dir = os.path.join(assets_dir, "archive")
+    archived = []
+    for theme in ("light", "dark"):
+        path = os.path.join(assets_dir, f"contrib-{theme}.svg")
+        if not os.path.exists(path):
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                year = svg_year(f.read())
+        except (OSError, ET.ParseError, ValueError):
+            continue
+        if year is None or year >= current_year:
+            continue
+        dest = os.path.join(archive_dir, f"contrib-{year}-{theme}.svg")
+        if os.path.exists(dest):
+            continue
+        os.makedirs(archive_dir, exist_ok=True)
+        with open(path, encoding="utf-8") as src, open(
+            dest, "w", encoding="utf-8", newline="\n"
+        ) as dst:
+            dst.write(src.read())
+        archived.append(dest)
+    return archived
+
+
+def archive_year(year: int, assets_dir: str = "assets") -> list[str]:
+    if year >= dt.datetime.now(dt.timezone.utc).year:
+        raise SystemExit("--archive-year only accepts a completed year")
+    cal = fetch_calendar(year)
+    expected_days = sum(len(w["contributionDays"]) for w in cal["weeks"])
+    if expected_days == 0:
+        raise SystemExit("contribution calendar is empty")
+    archive_dir = os.path.join(assets_dir, "archive")
+    os.makedirs(archive_dir, exist_ok=True)
+    written = []
+    for theme in ("light", "dark"):
+        svg = render_svg(cal, theme)
+        validate_svg(svg, expected_days)
+        path = os.path.join(archive_dir, f"contrib-{year}-{theme}.svg")
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(svg)
+        written.append(path)
+    return written
+
+
+def check_committed_svgs(
+    assets_dir: str = "assets", expected_year: int | None = None
+) -> list[str]:
+    problems: list[str] = []
+    data: dict[str, dict[str, int]] = {}
+    for theme in ("light", "dark"):
+        path = os.path.join(assets_dir, f"contrib-{theme}.svg")
+        try:
+            with open(path, encoding="utf-8") as f:
+                root = ET.fromstring(f.read())
+        except (OSError, ET.ParseError) as exc:
+            problems.append(f"{path}: {exc}")
+            continue
+        cells: dict[str, int] = {}
+        for title in root.iter(f"{SVG_NS}title"):
+            match = DAY_TITLE_RE.match((title.text or "").strip())
+            if not match:
+                problems.append(f"{path}: unexpected cell title {title.text!r}")
+                continue
+            count, date = int(match.group(1)), match.group(2)
+            if date in cells:
+                problems.append(f"{path}: duplicate day {date}")
+            cells[date] = count
+        if not cells:
+            problems.append(f"{path}: no day cells")
+        footer = next(
+            (
+                el.text or ""
+                for el in root.iter(f"{SVG_NS}text")
+                if " contributions" in (el.text or "")
+            ),
+            "",
+        )
+        total_match = re.search(r"([\d,]+) contributions", footer)
+        expected_total = (
+            int(total_match.group(1).replace(",", "")) if total_match else -1
+        )
+        if expected_total != sum(cells.values()):
+            problems.append(
+                f"{path}: footer total "
+                f"{total_match.group(1) if total_match else 'missing'} "
+                f"!= cell sum {sum(cells.values())}"
+            )
+        if expected_year is not None and cells:
+            latest = max(cells)[:4]
+            if int(latest) != expected_year:
+                problems.append(
+                    f"{path}: latest day is in {latest}, expected {expected_year}"
+                )
+        data[theme] = cells
+    if len(data) == 2 and data["light"] != data["dark"]:
+        problems.append("light and dark SVGs contain different day data")
+    return problems
+
+
 def main() -> None:
     if not TOKEN:
         raise SystemExit("GITHUB_TOKEN is required")
@@ -219,11 +355,40 @@ def main() -> None:
         svg = render_svg(cal, theme)
         validate_svg(svg, expected_days)
         rendered[theme] = svg
+    for path in archive_stale_assets():
+        print(f"archived {path}")
     os.makedirs("assets", exist_ok=True)
     for theme, svg in rendered.items():
         with open(f"assets/contrib-{theme}.svg", "w", encoding="utf-8", newline="\n") as f:
             f.write(svg)
 
 
+def cli(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="validate committed SVGs without fetching data",
+    )
+    parser.add_argument(
+        "--archive-year",
+        type=int,
+        help="render a completed calendar year into assets/archive/",
+    )
+    args = parser.parse_args(argv)
+    if args.check:
+        problems = check_committed_svgs(
+            expected_year=dt.datetime.now(dt.timezone.utc).year
+        )
+        if problems:
+            raise SystemExit("\n".join(problems))
+        print("committed SVGs ok")
+    elif args.archive_year:
+        for path in archive_year(args.archive_year):
+            print(f"wrote {path}")
+    else:
+        main()
+
+
 if __name__ == "__main__":
-    main()
+    cli()
