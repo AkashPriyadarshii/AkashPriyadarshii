@@ -17,10 +17,7 @@ Building Rust systems tooling, MCP servers for AI coding agents, and Android int
 <!-- AUTO:OPEN-SOURCE:START -->
 * [**atuinsh/atuin#5084**](https://github.com/atuinsh/atuin/pull/5084) (merged Dec 2026) — perf(bash): generate UUIDv7 ATUIN_SESSION in-shell on Bash 5.1+
 * [**modelcontextprotocol/rust-sdk#1793**](https://github.com/modelcontextprotocol/rust-sdk/pull/1793) (merged Dec 2026) — fix(transport): wait for in-flight session restore before serving
-* [**aoprisan/ccsync#15**](https://github.com/aoprisan/ccsync/pull/15) (merged Dec 2026) — docs: add Blood compatibility badge
-* [**PranshuBasak/BloodTray#1**](https://github.com/PranshuBasak/BloodTray/pull/1) (merged Dec 2026) — docs: add Blood compatibility badge
-* [**neiii/awesome-blood#90**](https://github.com/neiii/awesome-blood/pull/90) (merged Dec 2026) — Add Awesome Blood Verified to Resources
-* [**satyakwok/runut#20**](https://github.com/satyakwok/runut/pull/20) (merged Dec 2026) — docs: add Blood compatibility badge
+* [**priyaranjan122002/kharcha-lens#1**](https://github.com/priyaranjan122002/kharcha-lens/pull/1) (merged Dec 2026) — Design: Passbook Ink — full UI rebuild (paper ledger, mono money, serif months)
 <!-- AUTO:OPEN-SOURCE:END -->
 
 ## Projects & Shipped Products
@@ -33,7 +30,7 @@ Building Rust systems tooling, MCP servers for AI coding agents, and Android int
 | [**fast-croniter**](https://github.com/AkashPriyadarshii/fast-croniter) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/fast-croniter?style=social)](https://github.com/AkashPriyadarshii/fast-croniter) | Python / Rust | Drop-in Rust replacement for Python's `croniter` (PyO3 `abi3` wheels) |
 | [**ziggygrep**](https://github.com/AkashPriyadarshii/ziggygrep) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/ziggygrep?style=social)](https://github.com/AkashPriyadarshii/ziggygrep) | Zig | Fast literal `grep` replacement in pure Zig |
 | [**tdlib-android**](https://github.com/AkashPriyadarshii/tdlib-android) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/tdlib-android?style=social)](https://github.com/AkashPriyadarshii/tdlib-android) | Kotlin / C++ | Precompiled TDLib for all 4 Android ABIs |
-| [**kharcha**](https://github.com/AkashPriyadarshii/kharcha) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/kharcha?style=social)](https://github.com/AkashPriyadarshii/kharcha) | Kotlin / Rust | Offline-first UPI & SMS expense tracker (`<!-- AUTO:KHARCHA_VERSION:START -->v1.0.11<!-- AUTO:KHARCHA_VERSION:END -->`) with SQLite ledger & on-device UniFFI Rust core |
+| [**kharcha**](https://github.com/AkashPriyadarshii/kharcha) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/kharcha?style=social)](https://github.com/AkashPriyadarshii/kharcha) | Kotlin / Rust | Offline-first UPI & SMS expense tracker (<!-- AUTO:KHARCHA_VERSION:START -->`v1.0.11`<!-- AUTO:KHARCHA_VERSION:END -->) with SQLite ledger & on-device UniFFI Rust core |
 | [**awesome-blood**](https://github.com/AkashPriyadarshii/awesome-blood) | [![Stars](https://img.shields.io/github/stars/AkashPriyadarshii/awesome-blood?style=social)](https://github.com/AkashPriyadarshii/awesome-blood) | JavaScript / HTML | Compile-tested compatibility matrix for Blood projects ([Awesome Blood Verified](https://awesome-blood.pages.dev/)), with badges and open JSON data |
 | [**App Rescue**](https://app-rescue-agg.pages.dev) | — | Astro / TS / Workers | 48-hour debugging & security audit for Lovable, Bolt, Cursor, and Replit apps + free browser-local repo checker |
 

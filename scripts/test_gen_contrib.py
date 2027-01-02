@@ -10,23 +10,31 @@ import gen_contrib
 NS = "{http://www.w3.org/2000/svg}"
 
 
-def make_calendar(week_count: int) -> dict:
-    start = dt.date(2026, 1, 4)  # Sunday
+def make_year_calendar(year: int = 2026, end: dt.date | None = None) -> dict:
+    """Build a GitHub-shaped calendar for Jan 1..end (default Dec 31)."""
+    end = end or dt.date(year, 12, 31)
+    grid_start, _ = gen_contrib.year_grid(year)
     weeks = []
     index = 0
-    for _ in range(week_count):
+    week_start = grid_start
+    while week_start <= end:
         days = []
-        for _ in range(7):
+        for offset in range(7):
+            day = week_start + dt.timedelta(days=offset)
+            if day.year != year or day > end:
+                continue
             count = index % 3
             days.append(
                 {
-                    "date": (start + dt.timedelta(days=index)).isoformat(),
+                    "date": day.isoformat(),
                     "contributionCount": count,
                     "contributionLevel": "FIRST_QUARTILE" if count else "NONE",
                 }
             )
             index += 1
-        weeks.append({"contributionDays": days})
+        if days:
+            weeks.append({"contributionDays": days})
+        week_start += dt.timedelta(days=7)
     return {"totalContributions": 0, "weeks": weeks}
 
 
@@ -40,11 +48,11 @@ def footer_text(svg: str) -> str:
 
 
 class RenderSvgTests(unittest.TestCase):
-    def test_renders_all_weeks_and_sums_their_counts(self):
-        calendar = make_calendar(54)
+    def test_renders_all_days_and_sums_their_counts(self):
+        calendar = make_year_calendar(2026)
         svg = gen_contrib.render_svg(calendar, "light")
         root = ET.fromstring(svg)
-        self.assertEqual(len(list(root.iter(f"{NS}title"))), 54 * 7)
+        self.assertEqual(len(list(root.iter(f"{NS}title"))), 365)
         expected = sum(
             d["contributionCount"]
             for w in calendar["weeks"]
@@ -52,17 +60,29 @@ class RenderSvgTests(unittest.TestCase):
         )
         self.assertIn(f"{expected:,} contributions", footer_text(svg))
 
+    def test_partial_year_keeps_full_year_width(self):
+        calendar = make_year_calendar(2027, end=dt.date(2027, 1, 2))
+        svg = gen_contrib.render_svg(calendar, "light")
+        root = ET.fromstring(svg)
+        self.assertEqual(len(list(root.iter(f"{NS}title"))), 2)
+        _, week_columns = gen_contrib.year_grid(2027)
+        self.assertEqual(int(root.attrib["width"]), 30 + week_columns * 14 + 4)
+
     def test_peak_date_is_platform_independent(self):
-        calendar = make_calendar(1)
-        calendar["weeks"][0]["contributionDays"][1]["contributionCount"] = 7
+        calendar = make_year_calendar(2026, end=dt.date(2026, 1, 10))
+        for week in calendar["weeks"]:
+            for day in week["contributionDays"]:
+                if day["date"] == "2026-01-05":
+                    day["contributionCount"] = 7
         footer = footer_text(gen_contrib.render_svg(calendar, "dark"))
         self.assertIn("Peak: 7 (Jan 5)", footer)
 
     def test_validate_svg_rejects_missing_day_cells(self):
-        svg = gen_contrib.render_svg(make_calendar(1), "light")
+        calendar = make_year_calendar(2026, end=dt.date(2026, 1, 10))
+        svg = gen_contrib.render_svg(calendar, "light")
         with self.assertRaises(ValueError):
-            gen_contrib.validate_svg(svg, 8)
-        gen_contrib.validate_svg(svg, 7)
+            gen_contrib.validate_svg(svg, 11)
+        gen_contrib.validate_svg(svg, 10)
 
 
 class CalendarRangeTests(unittest.TestCase):
@@ -81,7 +101,9 @@ class CalendarRangeTests(unittest.TestCase):
         )
 
     def test_svg_year_reads_latest_day_title(self):
-        svg = gen_contrib.render_svg(make_calendar(1), "light")
+        svg = gen_contrib.render_svg(
+            make_year_calendar(2026, end=dt.date(2026, 1, 10)), "light"
+        )
         self.assertEqual(gen_contrib.svg_year(svg), 2026)
 
 
@@ -103,7 +125,7 @@ class ComputeMetricsTests(unittest.TestCase):
 
 class CheckCommittedSvgsTests(unittest.TestCase):
     def write_svgs(self, directory: str) -> None:
-        calendar = make_calendar(53)
+        calendar = make_year_calendar(2026)
         for theme in ("light", "dark"):
             with open(
                 os.path.join(directory, f"contrib-{theme}.svg"),
@@ -117,6 +139,9 @@ class CheckCommittedSvgsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.write_svgs(tmp)
             self.assertEqual(gen_contrib.check_committed_svgs(tmp), [])
+            self.assertEqual(
+                gen_contrib.check_committed_svgs(tmp, expected_year=2026), []
+            )
 
     def test_light_dark_mismatch_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -133,12 +158,12 @@ class CheckCommittedSvgsTests(unittest.TestCase):
     def test_expected_year_mismatch_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.write_svgs(tmp)
-            problems = gen_contrib.check_committed_svgs(tmp, expected_year=2026)
-            self.assertTrue(any("expected 2026" in p for p in problems))
+            problems = gen_contrib.check_committed_svgs(tmp, expected_year=2025)
+            self.assertTrue(any("expected 2025" in p for p in problems))
 
     def test_archive_stale_assets_copies_previous_year(self):
         with tempfile.TemporaryDirectory() as tmp:
-            calendar = make_calendar(1)  # 2026-01-04 .. 2026-01-10
+            calendar = make_year_calendar(2026, end=dt.date(2026, 1, 10))
             for theme in ("light", "dark"):
                 with open(
                     os.path.join(tmp, f"contrib-{theme}.svg"),

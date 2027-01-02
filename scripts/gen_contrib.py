@@ -135,20 +135,36 @@ def compute_metrics(weeks: list[dict]) -> tuple[int, int, int, int, str]:
     return active_days, current, longest, peak_count, peak_date
 
 
+def year_grid(year: int) -> tuple[dt.date, int]:
+    """Return the Sunday starting the calendar grid and its week-column count."""
+    jan1 = dt.date(year, 1, 1)
+    grid_start = jan1 - dt.timedelta(days=(jan1.weekday() + 1) % 7)
+    dec31 = dt.date(year, 12, 31)
+    weeks = ((dec31 - grid_start).days // 7) + 1
+    return grid_start, weeks
+
+
 def render_svg(calendar: dict, theme_name: str) -> str:
     theme = THEMES[theme_name]
     weeks = calendar["weeks"]
-    total = sum(
-        d["contributionCount"] for w in weeks for d in w["contributionDays"]
-    )
+    days = [d for w in weeks for d in w["contributionDays"]]
+    if not days:
+        raise ValueError("calendar has no contribution days")
+    first_day = dt.date.fromisoformat(min(d["date"] for d in days))
+    year_days = [d for d in days if int(d["date"][:4]) == first_day.year]
+    total = sum(d["contributionCount"] for d in year_days)
     active_days, current_streak, longest_streak, peak_count, peak_date = compute_metrics(weeks)
+
+    last_day = dt.date.fromisoformat(max(d["date"] for d in days))
+    year = first_day.year
+    grid_start, week_columns = year_grid(year)
 
     cell = 11
     gap = 3
     pitch = cell + gap
     left_pad = 30
     top_pad = 20
-    width = left_pad + len(weeks) * pitch + 4
+    width = left_pad + week_columns * pitch + 4
     height = top_pad + 7 * pitch + 24
 
     parts = [
@@ -158,10 +174,10 @@ def render_svg(calendar: dict, theme_name: str) -> str:
 
     # Month labels
     last_month = None
-    for col, w in enumerate(weeks):
-        if not w["contributionDays"]:
-            continue
-        first_date = dt.date.fromisoformat(w["contributionDays"][0]["date"])
+    for col in range(week_columns):
+        first_date = max(grid_start + dt.timedelta(days=col * 7), dt.date(year, 1, 1))
+        if first_date > last_day or first_date.year != year:
+            break
         if first_date.month != last_month and (col == 0 or first_date.day <= 7):
             x = left_pad + col * pitch
             parts.append(
@@ -176,19 +192,23 @@ def render_svg(calendar: dict, theme_name: str) -> str:
             f'<text x="0" y="{y}" font-size="10" fill="{theme["text"]}">{label}</text>'
         )
 
-    # Cells
-    for col, w in enumerate(weeks):
-        for d in w["contributionDays"]:
-            date_obj = dt.date.fromisoformat(d["date"])
-            row = (date_obj.weekday() + 1) % 7  # Sun=0 .. Sat=6
-            x = left_pad + col * pitch
-            y = top_pad + row * pitch
-            lvl = LEVEL_MAP.get(d["contributionLevel"], 0)
-            fill = theme["levels"][lvl]
-            count = d["contributionCount"]
-            parts.append(
-                f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{fill}" stroke="{theme["stroke"]}" stroke-width="1" stroke-opacity="{theme["stroke_opacity"]}"><title>{count} contributions on {d["date"]}</title></rect>'
-            )
+    # Cells (grid spans the whole calendar year; future days are not drawn)
+    for d in days:
+        date_obj = dt.date.fromisoformat(d["date"])
+        if date_obj.year != year:
+            continue
+        col = (date_obj - grid_start).days // 7
+        if col < 0 or col >= week_columns:
+            continue
+        row = (date_obj.weekday() + 1) % 7  # Sun=0 .. Sat=6
+        x = left_pad + col * pitch
+        y = top_pad + row * pitch
+        lvl = LEVEL_MAP.get(d["contributionLevel"], 0)
+        fill = theme["levels"][lvl]
+        count = d["contributionCount"]
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{fill}" stroke="{theme["stroke"]}" stroke-width="1" stroke-opacity="{theme["stroke_opacity"]}"><title>{count} contributions on {d["date"]}</title></rect>'
+        )
 
     # Footer summary + legend
     footer_y = top_pad + 7 * pitch + 16

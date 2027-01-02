@@ -34,7 +34,7 @@ Baseline: `python3 -m unittest discover -s scripts -p 'test_*.py'` green on 2027
 | unit tests | 0 | `Ran 24 tests in 0.049s` / `OK` | 0.4s | PASS |
 | contrib-graph (archive 2026) | 0 | `wrote assets/archive/contrib-2026-light.svg`, `wrote assets/archive/contrib-2026-dark.svg` (365 cells, 4,982 contributions, 2026-01-01..2026-12-31) | 2s | PASS |
 | contrib-graph (current year) | 0 | `committed SVGs ok` (2 cells, 2027-01-01..2027-01-02, 82 contributions) | 0.2s | PASS |
-| readme-facts | 0 | `README facts updated` then `README facts are up to date` (6 merged external PRs, 5 RSS posts, kharcha v1.0.11) | 1.0s | PASS |
+| readme-facts | 0 | `README facts updated` then `README facts are up to date` (3 curated merged PRs, 5 RSS posts, kharcha v1.0.11) | 1.0s | PASS |
 | profile-monitor (links) | 0 | `all 32 links ok` (2 known bot-blocks allowed: buymeacoffee 403, linkedin 999) | 2.3s | PASS |
 | actionlint (dev check) | 0 | `ACTIONLINT_EXIT=0` on `contrib.yml`, `readme-facts.yml`, `monitor.yml` | 1s | PASS |
 | deps-actions | n/a | grouped config live on `main`; no Dependabot PR opened yet | n/a | BLOCKED until first PR |
@@ -44,7 +44,7 @@ Baseline: `python3 -m unittest discover -s scripts -p 'test_*.py'` green on 2027
 | Date | Routine | Result | Evidence | Follow-up |
 |---|---|---|---|---|
 | 2027-01-02 | contrib-graph | PASS | archived 2026 (365 cells, 4,982) and rendered 2027 (2 cells, 82) | none |
-| 2027-01-02 | readme-facts | PASS | 24 merged external PRs available, top 6 written; 25 RSS posts available, latest 5 written | none |
+| 2027-01-02 | readme-facts | PASS | 24 merged external PRs available, 3 curated kept; 25 RSS posts available, latest 5 written | none |
 | 2027-01-02 | profile-monitor | PASS | 24 tests OK; SVGs valid; links 32/32 ok | none |
 | 2027-01-02 | deps-actions | BLOCKED | first grouped PR not opened yet | merge `setup-python v7.0.0 → v7.1.0` PR when it opens |
 

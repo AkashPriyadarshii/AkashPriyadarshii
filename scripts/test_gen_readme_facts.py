@@ -19,7 +19,7 @@ editorial intro
 * old post
 <!-- AUTO:WRITING:END -->
 
-version (`<!-- AUTO:KHARCHA_VERSION:START -->v0.0.1<!-- AUTO:KHARCHA_VERSION:END -->`)
+version (<!-- AUTO:KHARCHA_VERSION:START -->`v0.0.1`<!-- AUTO:KHARCHA_VERSION:END -->)
 
 editorial footer
 """
@@ -56,15 +56,48 @@ class RenderTests(unittest.TestCase):
                 {"number": 4, "repository_url": "x/y", "closed_at": None},
             ]
         }
-        prs = grf.select_open_source_prs(payload, "AkashPriyadarshii", 2)
+        prs = grf.select_open_source_prs(
+            payload, "AkashPriyadarshii", 2, allowlist={"b/two#2", "a/one#1"}
+        )
         self.assertEqual([p["number"] for p in prs], [2, 1])
         self.assertEqual(prs[0]["repo"], "b/two")
+
+    def test_select_respects_allowlist(self):
+        payload = {
+            "items": [
+                item(1, "a/one", "2026-01-01T00:00:00Z"),
+                item(2, "b/two", "2026-03-01T00:00:00Z"),
+            ]
+        }
+        prs = grf.select_open_source_prs(
+            payload, "AkashPriyadarshii", 5, allowlist={"a/one#1"}
+        )
+        self.assertEqual([p["number"] for p in prs], [1])
+
+    def test_default_allowlist_keeps_only_curated_prs(self):
+        payload = {
+            "items": [
+                item(5084, "atuinsh/atuin", "2026-12-29T10:00:00Z"),
+                item(15, "aoprisan/ccsync", "2026-12-28T10:00:00Z"),
+                item(1, "priyaranjan122002/kharcha-lens", "2026-12-07T10:00:00Z"),
+                item(90, "neiii/awesome-blood", "2026-12-27T10:00:00Z"),
+            ]
+        }
+        prs = grf.select_open_source_prs(payload, "AkashPriyadarshii", 6)
+        self.assertEqual(
+            [f"{p['repo']}#{p['number']}" for p in prs],
+            [
+                "atuinsh/atuin#5084",
+                "priyaranjan122002/kharcha-lens#1",
+            ],
+        )
 
     def test_render_open_source_formats_lines(self):
         prs = grf.select_open_source_prs(
             {"items": [item(7, "a/one", "2026-12-28T17:33:38Z")]},
             "AkashPriyadarshii",
             5,
+            allowlist=None,
         )
         text = grf.render_open_source(prs)
         self.assertEqual(
@@ -89,10 +122,10 @@ class RenderTests(unittest.TestCase):
 
     def test_replace_marker_inline(self):
         updated = grf.replace_marker(
-            SAMPLE_README, "KHARCHA_VERSION", "v9.9.9", inline=True
+            SAMPLE_README, "KHARCHA_VERSION", "`v9.9.9`", inline=True
         )
         self.assertIn(
-            "(`<!-- AUTO:KHARCHA_VERSION:START -->v9.9.9<!-- AUTO:KHARCHA_VERSION:END -->`)",
+            "(<!-- AUTO:KHARCHA_VERSION:START -->`v9.9.9`<!-- AUTO:KHARCHA_VERSION:END -->)",
             updated,
         )
 
@@ -138,7 +171,7 @@ class BuildReadmeTests(unittest.TestCase):
             updated = grf.build_readme(SAMPLE_README, "")
         self.assertIn("a/one#7", updated)
         self.assertIn("https://example.test/new/", updated)
-        self.assertIn(">v9.9.9<", updated)
+        self.assertIn("<!-- AUTO:KHARCHA_VERSION:START -->`v9.9.9`<!-- AUTO:KHARCHA_VERSION:END -->", updated)
         self.assertNotIn("* old", updated)
         self.assertTrue(updated.startswith("# Title\n\neditorial intro"))
         self.assertTrue(updated.endswith("editorial footer\n"))

@@ -25,6 +25,14 @@ WRITING_LIMIT = 5
 OPEN_SOURCE_MARKER = "OPEN-SOURCE"
 WRITING_MARKER = "WRITING"
 RELEASE_PINS = (("AkashPriyadarshii/kharcha", "KHARCHA_VERSION"),)
+# Curated profile showcase: only these merged external PRs appear in the README.
+OPEN_SOURCE_ALLOWLIST = frozenset(
+    {
+        "atuinsh/atuin#5084",
+        "modelcontextprotocol/rust-sdk#1793",
+        "priyaranjan122002/kharcha-lens#1",
+    }
+)
 
 
 def marker_bounds(readme: str, name: str) -> tuple[int, int]:
@@ -53,7 +61,12 @@ def md_text(value: str) -> str:
     return " ".join(value.split()).replace("[", r"\[").replace("]", r"\]")
 
 
-def select_open_source_prs(payload: dict, author: str, limit: int) -> list[dict]:
+def select_open_source_prs(
+    payload: dict,
+    author: str,
+    limit: int,
+    allowlist: frozenset[str] | None = OPEN_SOURCE_ALLOWLIST,
+) -> list[dict]:
     prs = []
     for item in payload.get("items", []):
         if "pull_request" not in item or not item.get("closed_at"):
@@ -63,6 +76,8 @@ def select_open_source_prs(payload: dict, author: str, limit: int) -> list[dict]
             continue
         repo_url = item.get("repository_url", "").rstrip("/")
         repo = "/".join(repo_url.split("/")[-2:])
+        if allowlist is not None and f"{repo}#{item.get('number')}" not in allowlist:
+            continue
         prs.append(
             {
                 "repo": repo,
@@ -172,7 +187,7 @@ def build_readme(readme: str, token: str = "") -> str:
     updated = replace_marker(readme, OPEN_SOURCE_MARKER, render_open_source(prs))
     updated = replace_marker(updated, WRITING_MARKER, render_writing(posts))
     for repo, marker in RELEASE_PINS:
-        updated = replace_marker(updated, marker, releases[repo], inline=True)
+        updated = replace_marker(updated, marker, f"`{releases[repo]}`", inline=True)
     return updated
 
 
